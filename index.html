@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>로또 추첨 머신</title>
+    <meta
+      name="description"
+      content="화면 중앙의 추첨 머신에서 공이 빙글빙글 돌다가 하나씩 나오는 로또 번호 추천기"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <main class="stage">
+      <header class="topbar">
+        <div class="top-left">
+          <div class="mark" aria-hidden="true">LOTTO</div>
+          <div class="top-text">
+            <h1>로또 추첨 머신</h1>
+            <p>버튼을 누르면 공이 빙글빙글 돌다가 하나씩 나와요</p>
+          </div>
+        </div>
+        <div class="top-right">
+          <button id="themeToggle" class="btn ghost" type="button" aria-label="테마 전환">테마</button>
+        </div>
+      </header>
+
+      <section class="hero" aria-label="추첨 머신 영역">
+        <div class="machine-area">
+          <div id="machine" class="machine-xl" aria-label="로또 추첨 머신" role="img">
+            <div class="machine-body">
+              <div class="glass">
+                <div id="cage" class="cage">
+                  <div class="cage-ring"></div>
+                  <div id="ballCloud" class="ball-cloud" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="base">
+                <div class="slot">
+                  <div id="outputBall" class="output-ball" aria-hidden="true"></div>
+                </div>
+                <div class="spout" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div class="announce" aria-live="polite" aria-atomic="true">
+            <div class="announce-title">해설</div>
+            <div id="announceText" class="announce-text">[추첨] 버튼을 눌러 시작하세요.</div>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="추첨 컨트롤">
+          <div class="panel-card">
+            <div class="panel-title">컨트롤</div>
+            <div class="panel-actions">
+              <button id="drawBtn" class="btn primary" type="button">추첨</button>
+              <button id="copyBtn" class="btn" type="button">결과 복사</button>
+            </div>
+
+            <div class="panel-grid">
+              <div class="field">
+                <label for="setCount">세트</label>
+                <input id="setCount" class="input" inputmode="numeric" pattern="[0-9]*" value="1" />
+                <div class="help">1~20</div>
+              </div>
+              <div class="field">
+                <label>옵션</label>
+                <label class="check"><input id="sortNumbers" type="checkbox" checked /> 정렬</label>
+                <label class="check"><input id="avoidRecent" type="checkbox" /> 최근 피하기(약)</label>
+              </div>
+            </div>
+
+            <div class="panel-meta">
+              <div>생성 시각: <span id="generatedAt">-</span></div>
+              <button id="clearHistoryBtn" class="btn danger ghost" type="button">히스토리 초기화</button>
+            </div>
+
+            <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">이번 결과</div>
+            <div id="results" class="results-xl" aria-live="polite"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">히스토리 <span id="historyCount" class="badge">0</span></div>
+            <div id="history" class="history-xl"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
